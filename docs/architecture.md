@@ -34,7 +34,7 @@ High-level system design, data flow, and technology choices — no implementatio
 │  ├─ Rate limit checks (KV counters) │
 │  ├─ Router:                          │
 │  │   ├─ /f/<short>        → serveFile      │
-│  │   ├─ /user/api.php     → api() (same-site only) │
+│  │   ├─ /user/api.php     → api()          │
 │  │   ├─ /user/manage.php  → managePage     │
 │  │   ├─ /api/me           → apiMe()        │
 │  │   └─ /* (HTML)         → assets()       │
