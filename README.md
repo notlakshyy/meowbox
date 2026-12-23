@@ -24,7 +24,7 @@ Upload a file (up to 25 MB), get a link like `https://meowbox.dpdns.org/f/abc123
 
 ## Why MeowBox?
 
-Most file hosts throttle free users, force signups, inject ads, or expire links after a few days. MeowBox was built to be the exception: **anonymous by default, permanent links unless you choose expiry, completely free.**
+Most file hosts throttle free users, force signups, inject ads, or expire links after a few days. MeowBox was built to be the exception: **anonymous by default, expiring links (2 hours to 7 days), completely free.**
 
 ---
 
@@ -34,7 +34,7 @@ Most file hosts throttle free users, force signups, inject ads, or expire links 
 |---------|---------|
 | **Direct links** | Every upload → `/f/xxxxxx` URL that works everywhere |
 | **Anonymous uploads** | No email, no signup, no login required |
-| **Expiring links** | Permanent by default, or auto-delete after 2 h / 24 h / 2 d / 7 d (returns `410 Gone`) |
+| **Expiring links** | Auto-delete after 2 h / 24 h / 2 d / 7 d (7 d by default, returns `410 Gone`) |
 | **Albums & delete control** | Free account adds dashboard, albums, one-click deletion |
 | **Malware checks** | Every upload checked against hash reputation lists before serving; known-bad hashes blocked & blacklisted. Not a full antivirus scan |
 | **Most file types** | Images, video, audio, PDF, archives up to 25 MB (GIFs capped at 20 MB). Executables and scripts are banned |
@@ -69,7 +69,7 @@ curl -X POST https://meowbox.dpdns.org/user/api.php \
 curl -X POST https://meowbox.dpdns.org/user/api.php \
   -F "reqtype=urlupload" \
   -F "url=https://example.com/video.mp4" \
-  -F "ttl=172800"   # 2 days in seconds (0 = permanent)
+  -F "ttl=172800"   # 2 days in seconds (ttl values: 7200 / 86400 / 172800 / 604800)
 
 # Delete your files (needs the userhash supplied at upload, or an account)
 curl -X POST https://meowbox.dpdns.org/user/api.php \
@@ -89,7 +89,7 @@ All limits → **[docs/limits.md](docs/limits.md)**
 |----------|-------|
 | Max file size | 25 MB |
 | GIF size | 20 MB (use WebM for animation) |
-| Expiry options | 2 h / 24 h / 2 d / 7 d, or permanent (default) |
+| Expiry options | 2 h / 24 h / 2 d / 7 d (7 d by default) |
 | Banned extensions | Executables, scripts, potentially dangerous files |
 | Upload rate | 30 uploads/hour and 300 MB/day per IP (anti-abuse) |
 | View rate | 25 req/min/IP → then 5,000 req/hour/IP |

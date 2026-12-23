@@ -242,7 +242,7 @@ CREATE TABLE files (
   tg_chat TEXT, tg_msg INTEGER, tg_file_id TEXT,
   created INTEGER NOT NULL,
   hits INTEGER DEFAULT 0,
-  expires_at INTEGER DEFAULT 0,          -- 0 = permanent
+  expires_at INTEGER DEFAULT 0,          -- worker always sets a future expiry (0 unused)
   view_limit INTEGER DEFAULT 0,
   views INTEGER DEFAULT 0
 );

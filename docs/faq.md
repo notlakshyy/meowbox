@@ -24,7 +24,7 @@ Executables (`.exe`, `.jar`, `.scr`, `.cpl`, `.msi`, `.bat`, `.cmd`, `.vbs`, `.p
 ## Uploads & Links
 
 ### 6. How long do links last?
-**Permanent by default.** You can also choose an expiry at upload: 2 hours, 24 hours, 2 days, or 7 days. Expired links return `410 Gone` and the file is purged.
+**Every link expires.** Choose an expiry at upload: 2 hours, 24 hours, 2 days, or 7 days (7 days by default). Expired links return `410 Gone` and the file is purged.
 
 **View limits.** Also at upload you can pick how many times the link may be opened: **1 view** (a one-shot link), **2 views**, or unlimited (default). After the last allowed view the link returns `410 Gone - view limit reached` and the file is purged from storage. Preview bots (Discord, Telegram, ...) and HEAD requests do not consume views.
 
@@ -105,7 +105,7 @@ Stored with the file metadata while the file exists, and used only for rate limi
 Yes. Email `meowboxteam@gmail.com` with the direct link (`/f/xxxxxx`) and details. We act on valid reports promptly.
 
 ### 22. Are files encrypted at rest?
-Files in KV are stored as-is (Cloudflare encrypts at rest). Permanent files up to 20 MB may be stored in a private Telegram channel, encrypted at rest by Telegram. No client-side encryption — if you need it, encrypt before upload.
+Files in KV are stored as-is (Cloudflare encrypts at rest). Long-TTL files (2d/7d) up to 20 MB may be stored in a private Telegram channel, encrypted at rest by Telegram. No client-side encryption — if you need it, encrypt before upload.
 
 ---
 

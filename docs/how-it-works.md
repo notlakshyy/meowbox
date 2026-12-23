@@ -25,11 +25,11 @@ This document explains the request lifecycle, storage model, expiry and view-lim
 
 4. **Storage decision**  
    - **Tier 1 (Edge KV)**: files ≤ 25 MB with short TTL (2 h / 24 h / 2 d / 7 d) or when KV usage is under soft cap (950 MB).  
-   - **Tier 2 (Telegram private channel)**: permanent files up to 20 MB, or overflow when Tier 1 is at capacity.  
+   - **Tier 2 (Telegram private channel)**: long-TTL files (2d/7d) up to 20 MB, or overflow when Tier 1 is at capacity.  
    - Files above 20 MB stay in KV because Telegram's download API caps at 20 MB; if KV is full, they return `503`.
 
 5. **Metadata persisted** (D1)  
-   - `files` table: `short` (12-char ID), `ext`, `size`, `sha256`, `mime`, `owner` (userhash or `NULL`), `ip`, `store` (`kv`/`tg`), `kv_key` or `tg_file_id`/`tg_msg`, `created`, `expires_at` (0 = permanent), `view_limit`, `views`.
+   - `files` table: `short` (12-char ID), `ext`, `size`, `sha256`, `mime`, `owner` (userhash or `NULL`), `ip`, `store` (`kv`/`tg`), `kv_key` or `tg_file_id`/`tg_msg`, `created`, `expires_at` (epoch seconds, always set), `view_limit`, `views`.
 
 6. **Response**  
    - Returns plain text direct link: `https://meowbox.dpdns.org/f/<short>`.

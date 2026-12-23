@@ -10,7 +10,7 @@ Every limit is intentional, published, and enforced at the edge.
 |-------|-------|-------|
 | **Max file size** | 25 MB | Hard limit, returns `413` |
 | **GIF size** | 20 MB | Use WebM/MP4 for larger animations |
-| **Expiry options** | 2 h, 24 h, 2 d, 7 d, or permanent (default) | `ttl` in seconds: `7200`, `86400`, `172800`, `604800`, `0` |
+| **Expiry options** | 2 h, 24 h, 2 d, 7 d (7 d by default) | `ttl` in seconds: `7200`, `86400`, `172800`, `604800` |
 | **View-limit options** | 1 view, 2 views, or unlimited (default) | `views` in count: `1`, `2`, `0` |
 | **Banned extensions** | See table below | Blocked at upload, `403` |
 | **Magic bytes blocked** | MZ (PE/EXE), ELF | Checked before storage, `403` |
@@ -60,7 +60,7 @@ Exceeding returns `429` with plain-text error message.
 
 | Scenario | Behavior |
 |----------|----------|
-| **Permanent link (default)** | File kept until explicit delete or account deletion |
+| **Expiring link (always)** | File auto-deletes at expiry (max 7 days); manual delete also possible |
 | **Expiry chosen** | Auto-deleted at `expires_at`; returns `410 Gone` on access |
 | **Expired file access** | Triggers immediate purge from storage + DB + cache; returns `410 Gone` |
 | **Cron cleanup** | Runs every 15 min, processes up to 20 expired files per run |
@@ -155,7 +155,7 @@ All errors: `text/plain; charset=utf-8`, no JSON.
 | Signup > 5/hr/IP | `429` "too many signups from this IP" |
 | Login > 20/15min/IP | `429` "too many login attempts, try again in 15 min" |
 | Login > 8/15min/user | `429` "too many attempts, wait 15 min" |
-| KV soft cap (950 MB) | Permanent files ≤ 20 MB go to Telegram; if Telegram is unavailable, uploads that cannot use KV return `503` |
+| KV soft cap (950 MB) | Long-TTL files (2d/7d) ≤ 20 MB go to Telegram; if Telegram is unavailable, uploads that cannot use KV return `503` |
 | Known-bad hash match | `403` "file blocked (malware detected)" |
 
 ---

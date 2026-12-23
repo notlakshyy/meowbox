@@ -13,7 +13,7 @@ Authentication: session cookie (`sess`) **or** `userhash`/`key` form field.
 |-------|----------|-------------|
 | `reqtype` | Yes | Action to perform (see table below) |
 | `userhash` / `key` | For authenticated actions | 24 lowercase hex chars. Returned at registration. For anonymous uploads, generate one and send it at upload (the web uploader does this and saves it in the browser). |
-| `ttl` | Optional | Link lifetime in seconds: `0` (default, permanent), `7200` (2 h), `86400` (24 h), `172800` (2 d), `604800` (7 d). Values outside range are clamped. |
+| `ttl` | Optional | Link lifetime in seconds: `7200` (2 h), `86400` (24 h), `172800` (2 d), `604800` (7 d, default). Missing/invalid values fall back to `604800`. |
 | `views` | Optional | View limit: `0` (default, unlimited), `1` (one-shot link), `2`, or any integer up to `999999`. A limited link returns `410 Gone - view limit reached` after the last allowed view, and the file is purged from storage. |
 
 ---
@@ -40,7 +40,7 @@ Authentication: session cookie (`sess`) **or** `userhash`/`key` form field.
 | Field | Type | Required | Notes |
 |-------|------|----------|-------|
 | `fileToUpload` | file | Yes | The file to upload |
-| `ttl` | integer | No | Link lifetime in seconds (0 = permanent) |
+| `ttl` | integer | No | Link lifetime in seconds (one of 7200/86400/172800/604800; default 604800) |
 | `views` | integer | No | View limit (0 = unlimited, 1 = one-shot link, 2 = two views, ...) |
 
 **Response**  

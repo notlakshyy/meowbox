@@ -11,7 +11,7 @@ High-level system design, data flow, and technology choices — no implementatio
 | **Edge compute** | Cloudflare Workers (JavaScript, V8 isolates) | Request handling, routing, auth, rate limiting, HTML serving |
 | **Metadata DB** | Cloudflare D1 (SQLite) | File metadata, users, sessions, albums, rate counters, blocked hashes |
 | **Primary blob storage** | Cloudflare KV (edge key-value) | Expiring files and files above 20 MB (≤ 25 MB) |
-| **Secondary blob storage** | Telegram private channel via Bot API | Permanent files ≤ 20 MB and overflow when KV is near its soft cap |
+| **Secondary blob storage** | Telegram private channel via Bot API | Long-TTL (2d/7d) files ≤ 20 MB and overflow when KV is near its soft cap |
 | **Malware scan cache** | Cloudflare KV | 30-day cache of SHA-256 → `ok`/`bad` |
 | **Cron** | Cloudflare Workers Cron Triggers (`*/15 * * * *`) | Purge expired files, clean sessions, maintenance |
 | **Assets** | Inline static assets bundled into the Worker module | HTML/CSS/JS/images served with caching headers |
@@ -55,7 +55,7 @@ High-level system design, data flow, and technology choices — no implementatio
 
 | Table | Key Columns | Purpose |
 |-------|-------------|---------|
-| `files` | `short` (PK), `ext`, `size`, `sha256`, `mime`, `owner` (userhash), `ip`, `store` (`kv`/`tg`), `kv_key` or `tg_chat`/`tg_msg`/`tg_file_id`, `created`, `expires_at` (0=permanent), `view_limit`, `views` | Core file metadata |
+| `files` | `short` (PK), `ext`, `size`, `sha256`, `mime`, `owner` (userhash), `ip`, `store` (`kv`/`tg`), `kv_key` or `tg_chat`/`tg_msg`/`tg_file_id`, `created`, `expires_at` (epoch seconds; always set, ttl normalized to 2h/24h/2d/7d, 7d default), `view_limit`, `views` | Core file metadata |
 | `users` | `id` (PK), `username`, `email`, `pass_hash` (salt:hash), `userhash` (24-char), `ip`, `created` | Accounts |
 | `sessions` | `sid` (PK), `user_id`, `expires` | Login sessions (30-day TTL) |
 | `albums` | `short` (PK), `title`, `descr`, `owner` (userhash), `created` | User albums |
@@ -73,7 +73,7 @@ High-level system design, data flow, and technology choices — no implementatio
 |-----------|------|--------|
 | Expiring file ≤ 25 MB, or any file ≤ 25 MB when Telegram is not configured | **KV (edge)** | Fast edge serving and automatic TTL |
 | File > 20 MB (hard limit is 25 MB) | **KV (edge)** | Telegram's `getFile` download limit is 20 MB |
-| Permanent file ≤ 20 MB with `BOT_TOKEN` configured | **Telegram channel** | Keeps permanent files off the KV free-tier quota |
+| Long-TTL file (2d/7d) ≤ 20 MB with `BOT_TOKEN` configured | **Telegram channel** | Keeps long-lived files off the KV free-tier quota |
 | KV put fails, or KV soft cap reached and file ≤ 20 MB | **Telegram channel** | Overflow path |
 | KV soft cap reached and file > 20 MB | **`503`** | The file cannot be served from Telegram at that size |
 

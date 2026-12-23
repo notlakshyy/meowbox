@@ -6,6 +6,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 ---
 
+## [Unreleased]
+
+### Changed
+- Permanent links removed: every upload now expires (2 hours / 24 hours / 2 days / 7 days, 7 days by default); `ttl` values outside the allowed set fall back to 7 days
+- Storage cleaned: all existing files and links were deleted (storage reset)
+
 ## [1.0.0] - 2026-10-30
 
 ### Service Launch

@@ -46,7 +46,7 @@
 | **AlienVault OTX** | File SHA-256 hash only | Default malware reputation lookup |
 | **MalwareBazaar (abuse.ch, optional)** | File SHA-256 hash only | Malware lookup |
 | **VirusTotal (optional)** | File SHA-256 hash only | Secondary malware lookup |
-| **Telegram (private channel)** | File content and basic metadata | Storage for permanent files up to 20 MB |
+| **Telegram (private channel)** | File content and basic metadata | Storage for long-TTL files (2d/7d) up to 20 MB |
 | **Cloudflare** | All traffic (TLS termination, DDoS, cache) | Infrastructure provider |
 | **Authorities (valid legal request)** | Uploader IP, file metadata, timestamp | DMCA, law enforcement |
 
