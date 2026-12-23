@@ -61,32 +61,10 @@ Not implemented yet. Contact `meowboxteam@gmail.com` for manual removal.
 
 ---
 
-## API Usage
+## Programmatic access
 
-### 15. What is the API endpoint?
-`POST https://meowbox.dpdns.org/user/api.php` — one endpoint, `reqtype` tells it what to do.
-
-### 16. How do I authenticate API calls?
-Either:
-- **Session cookie** (from web login) — browser only
-- **`userhash` form field** — returned at registration, or generated for anonymous uploads
-
-### 17. Can I use the API from a script / bot?
-Yes. Example in [docs/API.md](api.md). Include a descriptive `User-Agent` (e.g., `MyBot/1.0`).
-
-### 17. What `reqtype` values exist?
-| `reqtype` | Action |
-|-----------|--------|
-| `fileupload` | Upload a local file |
-| `urlupload` | Fetch & host a remote URL |
-| `deletefiles` | Delete your files (needs `userhash`) |
-| `createalbum` | Create an album |
-| `editalbum` | Edit album title/desc & file list |
-| `addtoalbum` | Add files to album |
-| `removefromalbum` | Remove files from album |
-| `deletealbum` | Delete album (files stay) |
-
-Full details & curl examples → **[docs/API.md](api.md)**
+### 15. Is there a public API or API key?
+No. MeowBox works through the website only — uploads, albums and deletion happen in your browser. There is no public API endpoint and no API key.
 
 ---
 
@@ -127,7 +105,7 @@ The link expired (you chose a TTL) or the file was deleted. Expired files are pu
 Rate limit exceeded. See [docs/LIMITS.md](limits.md) for all buckets.
 
 ### 26. Does MeowBox support WebDAV / S3 API / FTP?
-**No.** Only the HTTP API at `/user/api.php`. There is no WebDAV mount; see [the WebDAV guide](https://meowbox.dpdns.org/guides/webdav-usage) for practical alternatives.
+**No.** MeowBox is website-only — there is no public API, WebDAV mount, S3 API or FTP. See [the WebDAV guide](https://meowbox.dpdns.org/guides/webdav-usage) for practical alternatives.
 
 ### 27. Can I use a custom domain?
 The service runs on `meowbox.dpdns.org`. Custom domains are not supported at this time.

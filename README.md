@@ -38,7 +38,6 @@ Most file hosts throttle free users, force signups, inject ads, or expire links 
 | **Albums & delete control** | Free account adds dashboard, albums, one-click deletion |
 | **Malware checks** | Every upload checked against hash reputation lists before serving; known-bad hashes blocked & blacklisted. Not a full antivirus scan |
 | **Most file types** | Images, video, audio, PDF, archives up to 25 MB (GIFs capped at 20 MB). Executables and scripts are banned |
-| **REST API** | Single `POST /user/api.php` endpoint, one `reqtype` per action |
 | **Zero tracking** | No ads, no analytics, no third-party scripts, no data sold |
 
 ---
@@ -57,28 +56,6 @@ Most file hosts throttle free users, force signups, inject ads, or expire links 
 2. Log in → dashboard at `/manage`
 3. Create albums, delete files, set custom expiries
 
-### API (one endpoint, one `reqtype`)
-
-```bash
-# Upload a file
-curl -X POST https://meowbox.dpdns.org/user/api.php \
-  -F "reqtype=fileupload" \
-  -F "fileToUpload=@photo.jpg"
-
-# Upload from a URL
-curl -X POST https://meowbox.dpdns.org/user/api.php \
-  -F "reqtype=urlupload" \
-  -F "url=https://example.com/video.mp4" \
-  -F "ttl=172800"   # 2 days in seconds (ttl values: 7200 / 86400 / 172800 / 604800)
-
-# Delete your files (needs the userhash supplied at upload, or an account)
-curl -X POST https://meowbox.dpdns.org/user/api.php \
-  -F "reqtype=deletefiles" \
-  -F "userhash=your_userhash" \
-  -F "files=abc123xyz def456uvw"
-```
-
-Full API reference → **[docs/api.md](docs/api.md)**  
 All limits → **[docs/limits.md](docs/limits.md)**
 
 ---

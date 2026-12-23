@@ -7,7 +7,7 @@ This document explains the request lifecycle, storage model, expiry and view-lim
 ## Request Lifecycle
 
 1. **Client uploads**  
-   - Browser POSTs multipart form to `/user/api.php` with `reqtype=fileupload` (or `urlupload`).  
+   - Browser POSTs multipart form to the same-site upload endpoint (`reqtype=fileupload` / `urlupload`).  
    - Web UI on the homepage does the same via JavaScript.
 
 2. **Worker validates**  

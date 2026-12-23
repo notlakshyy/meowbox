@@ -11,7 +11,6 @@ Planned features, improvements, and milestones. Items are not guaranteed — pri
 - [x] Expiring links (2 h / 24 h / 2 d / 7 d) + permanent default
 - [x] Malware scanning (MalwareBazaar + VirusTotal)
 - [x] Free accounts: dashboard, albums, delete control
-- [x] REST API (`/user/api.php`) with 8 `reqtype` actions
 - [x] Rate limits (upload, view, login, signup)
 - [x] SEO: sitemap, IndexNow, JSON-LD, redirects, security.txt, browserconfig
 - [x] Landing page `/free-file-sharing` with FAQ schema
@@ -25,7 +24,6 @@ Planned features, improvements, and milestones. Items are not guaranteed — pri
 - [ ] **WebP auto-conversion** — upload JPEG/PNG → serve WebP via `Accept` header (KV transform or Cloudflare Images)
 - [ ] **Folder upload** — zip multiple files, single link to folder index
 - [ ] **WebDAV endpoint** — mount MeowBox as a network drive
-- [ ] **Client SDKs** — Python, Go, Node.js, Rust (thin wrappers around `/user/api.php`)
 
 ### UX & Frontend
 - [ ] **Drag-and-drop progress bar** with real-time speed/ETA
@@ -33,17 +31,10 @@ Planned features, improvements, and milestones. Items are not guaranteed — pri
 - [ ] **Copy-to-clipboard button** on upload success
 - [ ] **QR code** for direct link (mobile sharing)
 
-### API Enhancements
-- [ ] **Batch upload** — single `reqtype` accepting multiple files
-- [ ] **Presigned upload URLs** — client-side direct-to-storage (bypass Worker for large files)
-- [ ] **Webhook callbacks** — `POST` to user URL on upload/delete/expiry
-- [ ] **OpenAPI 3.0 spec** + Swagger UI at `/api/docs`
-
 ### Accounts & Auth
 - [ ] **Email verification** (optional, for password reset)
 - [ ] **Password reset flow** (email token → new password)
 - [ ] **2FA (TOTP)** for account security
-- [ ] **API keys** (scoped, revocable) instead of raw `userhash`
 
 ---
 

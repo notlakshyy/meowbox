@@ -134,6 +134,7 @@ wrangler dev
 
 # Test upload
 curl -X POST http://localhost:8787/user/api.php \
+  -H "Origin: http://localhost:8787" \
   -F "reqtype=fileupload" \
   -F "fileToUpload=@test.jpg"
 ```
@@ -163,6 +164,7 @@ curl -I https://your-subdomain.workers.dev/
 
 # 2. Upload test
 curl -X POST https://your-subdomain.workers.dev/user/api.php \
+  -H "Origin: https://your-subdomain.workers.dev" \
   -F "reqtype=fileupload" -F "fileToUpload=@test.jpg"
 # → should return direct link
 

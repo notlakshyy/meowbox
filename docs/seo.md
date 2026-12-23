@@ -89,8 +89,8 @@ Sitemap: https://meowbox.dpdns.org/sitemap.xml
 
 | Page | Title (≤ 60 chars) | Description (≤ 160 chars) |
 |------|-------------------|---------------------------|
-| `/` | MeowBox Free File Sharing — Direct Links, No Ads | MeowBox Free: no-ads file sharing and hosting with direct links. Upload up to 25 MB, no signup, expiring links, albums and a simple API. |
-| `/free-file-sharing` | MeowBox Free File Sharing — Upload & Share Direct Links | MeowBox Free is free file sharing and hosting with direct links. Upload up to 25 MB, no signup, no ads, expiring links, albums and a simple API. |
+| `/` | MeowBox Free File Sharing — Direct Links, No Ads | MeowBox Free: no-ads file sharing and hosting with direct links. Upload up to 25 MB, no signup, expiring links and albums. |
+| `/free-file-sharing` | MeowBox Free File Sharing — Upload & Share Direct Links | MeowBox Free is free file sharing and hosting with direct links. Upload up to 25 MB, no signup, no ads, expiring links and albums. |
 | `/faq` | FAQ — MeowBox Free File Sharing | Answers to common questions about MeowBox Free: limits, accounts, API, security, and how to upload. |
 | `/tools` | Tools & API — MeowBox Free File Sharing | MeowBox API reference, curl examples, limits, and file-type rules for developers. |
 | `/safety` | Safety & Security — MeowBox Free | How MeowBox keeps uploads safe: hash-based malware checks, banned types, rate limits, and privacy. |
