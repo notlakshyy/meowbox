@@ -66,7 +66,7 @@ We act on valid reports promptly. False reports may be forwarded to the uploader
 **Do not open a public issue.**
 
 Use **GitHub Security Advisories**:
-https://github.com/BhagattJii/meowbox/security/advisories/new
+https://github.com/notlakshyy/meowbox/security/advisories/new
 
 **Include**:
 - Affected endpoint / component
@@ -106,7 +106,7 @@ https://github.com/BhagattJii/meowbox/security/advisories/new
 ## Service Status
 
 - **No public status page** (free service, best-effort)
-- Check [GitHub Issues](https://github.com/BhagattJii/meowbox/issues) for ongoing incidents
+- Check [GitHub Issues](https://github.com/notlakshyy/meowbox/issues) for ongoing incidents
 - Monitor `https://meowbox.dpdns.org/` — if it loads, core service is up
 
 ---
@@ -114,7 +114,7 @@ https://github.com/BhagattJii/meowbox/security/advisories/new
 ## Community
 
 - **GitHub Discussions** — not enabled (low volume)
-- **Social** — Instagram [@iscoderbro](https://www.instagram.com/iscoderbro) (owner)
+- **Social** — Instagram [@notlakshyy](https://www.instagram.com/notlakshyy) (owner)
 - **Email** — `meowboxteam@gmail.com`
 
 ---

@@ -293,8 +293,8 @@ CREATE INDEX idx_contact_ts ON contact_messages(ts);
 ## 14. Support
 
 - **Docs**: this repo (`docs/`)
-- **Issues**: [GitHub Issues](https://github.com/BhagattJii/meowbox/issues)
-- **Security**: [Security Advisories](https://github.com/BhagattJii/meowbox/security/advisories/new)
+- **Issues**: [GitHub Issues](https://github.com/notlakshyy/meowbox/issues)
+- **Security**: [Security Advisories](https://github.com/notlakshyy/meowbox/security/advisories/new)
 - **Email**: `meowboxteam@gmail.com`
 
 ---

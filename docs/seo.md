@@ -123,7 +123,7 @@ Location: `https://meowbox.dpdns.org/.well-known/security.txt`
 
 ```
 Contact: mailto:meowboxteam@gmail.com
-Contact: https://github.com/BhagattJii/meowbox/security/advisories/new
+Contact: https://github.com/notlakshyy/meowbox/security/advisories/new
 Expires: 2027-12-31T00:00:00.000Z
 Preferred-Languages: en
 Canonical: https://meowbox.dpdns.org/security.txt

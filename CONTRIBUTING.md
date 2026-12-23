@@ -66,7 +66,7 @@ These principles guide the MeowBox service and its documentation:
 
 **Do not open a public issue.** Report privately via GitHub Security Advisories:
 
-https://github.com/BhagattJii/meowbox/security/advisories/new
+https://github.com/notlakshyy/meowbox/security/advisories/new
 
 See [SECURITY.md](SECURITY.md) for full policy.
 

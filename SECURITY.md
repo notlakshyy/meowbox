@@ -4,7 +4,7 @@
 
 **Do not open a public issue.** Report privately via GitHub Security Advisories:
 
-https://github.com/BhagattJii/meowbox/security/advisories/new
+https://github.com/notlakshyy/meowbox/security/advisories/new
 
 **Include**:
 - Affected endpoint / component
@@ -86,10 +86,10 @@ Reporters of valid vulnerabilities (with coordinated disclosure) will be acknowl
 
 ## Contact
 
-- **Security advisories**: https://github.com/BhagattJii/meowbox/security/advisories/new
+- **Security advisories**: https://github.com/notlakshyy/meowbox/security/advisories/new
 - **Email**: `meowboxteam@gmail.com` (for non-vulnerability security questions)
 - **PGP**: Not currently published — use Security Advisories for sensitive reports
 
 ---
 
-*This policy covers the MeowBox service at `https://meowbox.dpdns.org` and its API. This documentation repository (`github.com/BhagattJii/meowbox`) is public and contains no operational secrets.*
+*This policy covers the MeowBox service at `https://meowbox.dpdns.org` and its API. This documentation repository (`github.com/notlakshyy/meowbox`) is public and contains no operational secrets.*

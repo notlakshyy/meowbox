@@ -142,5 +142,5 @@ The service runs on `meowbox.dpdns.org`. Custom domains are not supported at thi
 - Check the [Tools page](https://meowbox.dpdns.org/tools) for live limits & API examples
 - Read the full docs in this repo: [HOW-IT-WORKS](how-it-works.md) • [API](api.md) • [LIMITS](limits.md) • [ARCHITECTURE](architecture.md)
 - Email: `meowboxteam@gmail.com`
-- GitHub Issues: [report a problem](https://github.com/BhagattJii/meowbox/issues) (no secrets!)
-- Security issues: [GitHub Security Advisories](https://github.com/BhagattJii/meowbox/security/advisories/new)
+- GitHub Issues: [report a problem](https://github.com/notlakshyy/meowbox/issues) (no secrets!)
+- Security issues: [GitHub Security Advisories](https://github.com/notlakshyy/meowbox/security/advisories/new)

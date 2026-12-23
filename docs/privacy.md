@@ -1,7 +1,7 @@
 # MeowBox Privacy Policy
 
 **Effective**: 2026-10-30  
-**Contact**: `meowboxteam@gmail.com` | [GitHub Security Advisories](https://github.com/BhagattJii/meowbox/security/advisories/new)
+**Contact**: `meowboxteam@gmail.com` | [GitHub Security Advisories](https://github.com/notlakshyy/meowbox/security/advisories/new)
 
 ---
 
@@ -112,9 +112,9 @@ Updates posted here with new effective date. Material changes announced via repo
 ## Contact
 
 - **Email**: `meowboxteam@gmail.com`
-- **Security issues**: [GitHub Security Advisories](https://github.com/BhagattJii/meowbox/security/advisories/new)
+- **Security issues**: [GitHub Security Advisories](https://github.com/notlakshyy/meowbox/security/advisories/new)
 - **DMCA / Abuse**: `meowboxteam@gmail.com` (include direct link `/f/xxxxxx`)
 
 ---
 
-*This policy covers the MeowBox service at `https://meowbox.dpdns.org` and its API. The documentation repository (`github.com/BhagattJii/meowbox`) is public and collects no personal data.*
+*This policy covers the MeowBox service at `https://meowbox.dpdns.org` and its API. The documentation repository (`github.com/notlakshyy/meowbox`) is public and collects no personal data.*
