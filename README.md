@@ -118,5 +118,5 @@ MIT — see [LICENSE](LICENSE).
 ---
 
 <div align="center">
-  <sub>Built by <a href="https://github.com/notlakshyy">bhagat jii</a> · <a href="https://meowbox.dpdns.org">meowbox.dpdns.org</a></sub>
+  <sub>Built by <a href="https://github.com/notlakshyy">notlakshyy</a> · <a href="https://meowbox.dpdns.org">meowbox.dpdns.org</a></sub>
 </div>

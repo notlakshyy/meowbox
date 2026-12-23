@@ -299,4 +299,4 @@ CREATE INDEX idx_contact_ts ON contact_messages(ts);
 
 ---
 
-*This deployment guide is provided as-is. The MeowBox service at `meowbox.dpdns.org` is operated by BhagattJii and is not affiliated with Cloudflare, Telegram, MalwareBazaar, or VirusTotal.*
+*This deployment guide is provided as-is. The MeowBox service at `meowbox.dpdns.org` is operated by notlakshyy and is not affiliated with Cloudflare, Telegram, MalwareBazaar, or VirusTotal.*
