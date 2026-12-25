@@ -75,7 +75,7 @@ preview_id = "YOUR_KV_PREVIEW_ID"     # local dev
 
 [vars]
 SITE_NAME = "MeowBox"
-CHANNEL_USERNAME = "your_telegram_channel"   # without @
+CHANNEL_USERNAME = "your_telegram_channel"   # without @ (legacy, unused for storage)
 MAX_SIZE_MB = "25"
 KV_MAX_MB = "25"
 ```
@@ -85,7 +85,7 @@ KV_MAX_MB = "25"
 ## 3. Set Secrets (Never in Repo)
 
 ```bash
-# Telegram bot token (for remote storage tier)
+# Telegram bot token (alerts only; files are stored in KV)
 wrangler secret put BOT_TOKEN
 # → paste your bot token (format: 123456:ABC-DEF...)
 
@@ -270,9 +270,9 @@ CREATE INDEX idx_contact_ts ON contact_messages(ts);
 | Issue | Cause | Fix |
 |-------|-------|-----|
 | `403` on upload | Banned extension / magic bytes / known-bad hash | Check `BANNED_EXT` list, file type, blocklists |
-| `503` capacity | KV soft cap (950 MB) with no Telegram backend, or a Telegram file while `BOT_TOKEN` is empty | Check KV usage and `BOT_TOKEN` |
+| `503` capacity | KV soft cap (950 MB) reached | Check KV usage; expired files purge automatically |
 | `410` immediately | TTL set to 0 but `expires_at` wrong | Ensure `ttl=0` → `expires_at=0` in DB |
-| `404` on serve | KV key deleted / Telegram message gone | Check cron logs and channel retention |
+| `404` on serve | KV key deleted / expired | Check cron logs |
 | Cron not running | Trigger not deployed | `wrangler deploy --cron "*/15 * * * *"` |
 | IndexNow 400 | Key mismatch / wrong host | Verify key file at `/.well-known/` matches |
 

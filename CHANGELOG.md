@@ -12,6 +12,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 - Permanent links removed: every upload now expires (2 hours / 24 hours / 2 days / 7 days, 7 days by default); `ttl` values outside the allowed set fall back to 7 days
 - Storage cleaned: all existing files and links were deleted (storage reset)
 - API writings removed from website and docs (API guide page, API mentions and reference docs deleted); the endpoint itself is unchanged and remains the website's own upload/dashboard system
+- Storage is now KV-only with transparent gzip compression: new uploads are compressed before KV storage when smaller and decompressed on download (original bytes served); Telegram is no longer used for new file storage (legacy files serve until expiry)
 
 ## [1.0.0] - 2026-10-30
 

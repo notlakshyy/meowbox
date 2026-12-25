@@ -11,7 +11,7 @@ High-level system design, data flow, and technology choices — no implementatio
 | **Edge compute** | Cloudflare Workers (JavaScript, V8 isolates) | Request handling, routing, auth, rate limiting, HTML serving |
 | **Metadata DB** | Cloudflare D1 (SQLite) | File metadata, users, sessions, albums, rate counters, blocked hashes |
 | **Primary blob storage** | Cloudflare KV (edge key-value) | Expiring files and files above 20 MB (≤ 25 MB) |
-| **Secondary blob storage** | Telegram private channel via Bot API | Long-TTL (2d/7d) files ≤ 20 MB and overflow when KV is near its soft cap |
+| **Compression** | gzip at upload when it shrinks the file (transparent decompress on download) | Keeps KV usage low; original bytes served unchanged |
 | **Malware scan cache** | Cloudflare KV | 30-day cache of SHA-256 → `ok`/`bad` |
 | **Cron** | Cloudflare Workers Cron Triggers (`*/15 * * * *`) | Purge expired files, clean sessions, maintenance |
 | **Assets** | Inline static assets bundled into the Worker module | HTML/CSS/JS/images served with caching headers |
@@ -71,15 +71,13 @@ High-level system design, data flow, and technology choices — no implementatio
 
 | Condition | Tier | Reason |
 |-----------|------|--------|
-| Expiring file ≤ 25 MB, or any file ≤ 25 MB when Telegram is not configured | **KV (edge)** | Fast edge serving and automatic TTL |
-| File > 20 MB (hard limit is 25 MB) | **KV (edge)** | Telegram's `getFile` download limit is 20 MB |
-| Long-TTL file (2d/7d) ≤ 20 MB with `BOT_TOKEN` configured | **Telegram channel** | Keeps long-lived files off the KV free-tier quota |
-| KV put fails, or KV soft cap reached and file ≤ 20 MB | **Telegram channel** | Overflow path |
-| KV soft cap reached and file > 20 MB | **`503`** | The file cannot be served from Telegram at that size |
+| Every file ≤ 25 MB | **KV (edge)** | Gzip-compressed when smaller; fast edge serving and automatic TTL |
+| File > 20 MB (hard limit is 25 MB) | **KV (edge)** | Stored in KV (gzip only helps if the content compresses) |
+| KV soft cap (950 MB) reached | **`503`** | Upload rejected until expired files purge automatically |
 
 - **KV key**: 16-char hex, value = file blob, optional `expirationTtl` for expiring files.
-- **Telegram ref**: channel message (`tg_chat`, `tg_msg`, `tg_file_id`) in a private channel.
-- **Failover**: KV put failure → Telegram. Telegram failure or unavailable bot → `503`, and D1 metadata is kept.
+- **Legacy Telegram ref**: files stored before Dec 2026 may still reference a channel message (`tg_chat`, `tg_msg`, `tg_file_id`) until they expire.
+- **Failover**: none — KV put failure or soft-cap hit returns `503`. Legacy Telegram-stored files keep serving from the channel until they expire.
 
 ---
 
@@ -112,7 +110,7 @@ Upload → SHA-256 (+ MD5 local blocklist)
 1. Delete expired sessions (`sessions.expires < now`).
 2. Select up to 20 expired files (`files.expires_at > 0 AND expires_at < now`).
 3. For each:
-   - Delete from KV (`kv_key`) or the Telegram channel (`deleteMessage`).
+   - Delete from KV (`kv_key`); legacy Telegram-stored files are also removed from the channel (`deleteMessage`).
    - Delete from `files` table.
    - Delete related `album_files` rows.
    - Purge Cloudflare cache for `https://meowbox.dpdns.org/f/<short>` and workers.dev variants.

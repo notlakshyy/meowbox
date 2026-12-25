@@ -41,7 +41,7 @@ Planned features, improvements, and milestones. Items are not guaranteed — pri
 ## 🚀 Medium Term (2027 H1)
 
 ### Storage & Performance
-- [ ] **R2 migration** — move remote store to Cloudflare R2 (native, cheaper, no Telegram dependency)
+- [ ] **R2 migration** — move KV storage to Cloudflare R2 (native, cheaper, larger quotas)
 - [ ] **Streaming uploads** — chunked upload for > 25 MB (if limit raised)
 - [ ] **Edge caching tuning** — per-file `Cache-Control` based on popularity
 - [ ] **Global KV replication** — ensure low latency worldwide (already edge, but monitor)

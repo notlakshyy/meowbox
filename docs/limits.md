@@ -135,7 +135,7 @@ Exceeding returns `429` with plain-text error message.
 | 413 | `Error: file too large (max 25MB)` | Size limit |
 | 429 | `Error: slow down` / `too many attempts` | Rate limit |
 | 500 | `Error: uploads disabled` | Storage backend down |
-| 503 | `Error: service temporarily at capacity` / `Temporarily unavailable` | KV soft cap hit, or a Telegram-backed file while the bot is not configured |
+| 503 | `Error: service temporarily at capacity` / `Temporarily unavailable` | KV soft cap hit (950 MB) |
 
 All errors: `text/plain; charset=utf-8`, no JSON.
 
@@ -155,7 +155,7 @@ All errors: `text/plain; charset=utf-8`, no JSON.
 | Signup > 5/hr/IP | `429` "too many signups from this IP" |
 | Login > 20/15min/IP | `429` "too many login attempts, try again in 15 min" |
 | Login > 8/15min/user | `429` "too many attempts, wait 15 min" |
-| KV soft cap (950 MB) | Long-TTL files (2d/7d) ≤ 20 MB go to Telegram; if Telegram is unavailable, uploads that cannot use KV return `503` |
+| KV soft cap (950 MB) | Uploads return `503` until expired files purge. Gzip compression (when it shrinks a file) stretches capacity; downloads always return original bytes |
 | Known-bad hash match | `403` "file blocked (malware detected)" |
 
 ---

@@ -46,7 +46,7 @@
 | **AlienVault OTX** | File SHA-256 hash only | Default malware reputation lookup |
 | **MalwareBazaar (abuse.ch, optional)** | File SHA-256 hash only | Malware lookup |
 | **VirusTotal (optional)** | File SHA-256 hash only | Secondary malware lookup |
-| **Telegram (private channel)** | File content and basic metadata | Storage for long-TTL files (2d/7d) up to 20 MB |
+| **Telegram (legacy files only)** | File content and basic metadata | Files uploaded before Dec 2026 that are still within their expiry; no new files are sent to Telegram storage |
 | **Cloudflare** | All traffic (TLS termination, DDoS, cache) | Infrastructure provider |
 | **Authorities (valid legal request)** | Uploader IP, file metadata, timestamp | DMCA, law enforcement |
 
@@ -93,7 +93,7 @@
 
 ## International Transfers
 
-All processing occurs on Cloudflare's global network. Data may traverse Cloudflare's edge locations worldwide. Subprocessors are Cloudflare, AlienVault OTX, optional MalwareBazaar/VirusTotal, and Telegram for files stored in the private backup channel.
+All processing occurs on Cloudflare's global network. Data may traverse Cloudflare's edge locations worldwide. Subprocessors are Cloudflare, AlienVault OTX, and optional MalwareBazaar/VirusTotal. (Legacy Telegram-stored files remain in the private backup channel until they expire.)
 
 ---
 

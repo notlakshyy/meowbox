@@ -83,7 +83,7 @@ Stored with the file metadata while the file exists, and used only for rate limi
 Yes. Email `meowboxteam@gmail.com` with the direct link (`/f/xxxxxx`) and details. We act on valid reports promptly.
 
 ### 22. Are files encrypted at rest?
-Files in KV are stored as-is (Cloudflare encrypts at rest). Long-TTL files (2d/7d) up to 20 MB may be stored in a private Telegram channel, encrypted at rest by Telegram. No client-side encryption — if you need it, encrypt before upload.
+Files are stored in Cloudflare KV (encrypted at rest), gzip-compressed when that makes them smaller. Downloads always return the original bytes. No client-side encryption — if you need it, encrypt before upload.
 
 ---
 
