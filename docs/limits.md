@@ -64,8 +64,7 @@ Exceeding returns `429` with plain-text error message.
 | **Expiry chosen** | Auto-deleted at `expires_at`; returns `410 Gone` on access |
 | **Expired file access** | Triggers immediate purge from storage + DB + cache; returns `410 Gone` |
 | **Cron cleanup** | Runs every 15 min, processes up to 20 expired files per run |
-| **KV soft cap** | 950 MB total; if exceeded, new uploads route to remote store |
-| **Remote store capacity** | If unavailable → `503` for uploads that would use it |
+| **KV soft cap** | 950 MB total; if exceeded, uploads return `503` until expired files purge |
 
 ---
 

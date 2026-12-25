@@ -41,7 +41,7 @@ This document explains the request lifecycle, storage model, expiry and view-lim
 1. **Rate check** — 25 views/min/IP, then 5,000/hr/IP (flood guard).  
 2. **DB lookup** — if not found → `404`.  
 3. **Expiry check** — if `expires_at > 0` and now > `expires_at`:  
-   - Delete from KV / remote store.  
+   - Delete from KV (legacy Telegram files are also removed from the channel).  
    - Remove DB row.  
    - Purge Cloudflare cache for the short ID.  
    - Return `410 Gone - link expiry time reached`.
@@ -49,7 +49,7 @@ This document explains the request lifecycle, storage model, expiry and view-lim
 4. **Cache hit** — for KV-stored files, try Cloudflare cache first.  
 5. **Serve**  
    - KV: read from KV, set `cache-control: public, max-age=120, s-maxage=<ttl>`.  
-   - Remote: fetch from remote store, stream to client, cache URL in KV for 24 h.  
+   - Legacy Telegram files: fetch via bot, stream to client, cache URL in KV for 24 h.  
    - `content-type` by extension; HTML/HTM/PHP/SVG/JS are forced to `text/plain` and `attachment`.  
    - `content-disposition` uses the short ID (`<short>.<ext>`); HTTP Range requests are not supported.  
    - Security headers: `nosniff`, CORS `*`, `cross-origin-resource-policy: cross-origin`, HSTS, `referrer-policy: no-referrer`.

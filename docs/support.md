@@ -99,7 +99,7 @@ https://github.com/notlakshyy/meowbox/security/advisories/new
 | `413 file too large` | > 25 MB (GIF > 20 MB) | Compress / convert to WebM |
 | `403 file blocked` | Malware signature / banned ext | File is malicious or disallowed |
 | `410 Gone` | Link expired or file deleted | Re-upload with desired TTL |
-| `503 capacity` | KV soft cap + remote store down | Retry later; service auto-recovers |
+| `503 capacity` | KV soft cap (950 MB) reached | Retry later; service auto-recovers as files expire |
 
 ---
 

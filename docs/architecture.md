@@ -44,8 +44,8 @@ High-level system design, data flow, and technology choices — no implementatio
        ├───────────────┬───────────────┐
        ▼               ▼               ▼
 ┌─────────────┐  ┌─────────────┐  ┌─────────────┐
-│  D1 (SQL)   │  │   KV (edge) │  │ Remote Store│
-│  metadata   │  │  blobs ≤25MB│  │ large/perm  │
+│  D1 (SQL)   │  │   KV (edge) │  │ Legacy TG   │
+│  metadata   │  │  blobs ≤25MB│  │ old files   │
 └─────────────┘  └─────────────┘  └─────────────┘
 ```
 
@@ -207,7 +207,7 @@ scripts/deploy.py (local) ──→  Worker "www"
 
 | Dimension | Current Headroom | Mitigation |
 |-----------|------------------|------------|
-| KV storage | 950 MB soft cap (well below) | Remote store overflow |
+| KV storage | 950 MB soft cap (well below) | Transparent gzip compression |
 | D1 rows | SQLite, ~millions OK | Partition by date if needed |
 | KV ops | Free-tier daily quotas apply | Edge cache reduces reads |
 | Cron batch | 20 files/run | Increase limit if backlog |
