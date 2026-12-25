@@ -16,6 +16,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 - KV near-capacity eviction: when KV approaches its 950 MB soft cap, soonest-expiring files (2h/24h/2d) are evicted first, then barely-opened (0–2 views) 7-day files, before uploads are rejected with 503
 - Security hardening: per-user daily limit of 30 links/day (by userhash), per-browser daily limit of 30 links/day (browser fingerprint: canvas/WebGL/screen signals, stored locally), Cloudflare Turnstile verification on anonymous uploads, and IP-fallback daily limit for unattributed uploads
 - Turnstile reliability: fresh challenge is fetched when the upload popup opens and at upload time; expired/reused tokens automatically retry once with a new challenge instead of failing; JS asset cache reduced to 5 minutes
+- Landing polish: Simple feature text left-aligned in its column, Secure illustration label grouped under the shield, permanent text labels under every wheel disc, larger step-card copy with tighter padding, feature highlights shown as plain captions instead of pill buttons, and an explicit "or browse files" button in the drop zone
 
 ## [1.0.0] - 2026-10-30
 
