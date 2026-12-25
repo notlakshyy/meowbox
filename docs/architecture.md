@@ -77,7 +77,7 @@ High-level system design, data flow, and technology choices — no implementatio
 
 - **KV key**: 16-char hex, value = file blob, optional `expirationTtl` for expiring files.
 - **Legacy Telegram ref**: files stored before Dec 2026 may still reference a channel message (`tg_chat`, `tg_msg`, `tg_file_id`) until they expire.
-- **Failover**: none — KV put failure or soft-cap hit returns `503`. Legacy Telegram-stored files keep serving from the channel until they expire.
+- **Failover**: KV put failure returns `503`. When KV approaches the soft cap, soonest-expiring files and barely-opened (0–2 views) 7-day files are evicted to free space before uploads are rejected. Legacy Telegram-stored files keep serving from the channel until they expire.
 
 ---
 
