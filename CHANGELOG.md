@@ -15,6 +15,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 - Storage is now KV-only with transparent gzip compression: new uploads are compressed before KV storage when smaller and decompressed on download (original bytes served); Telegram is no longer used for new file storage (legacy files serve until expiry)
 - KV near-capacity eviction: when KV approaches its 950 MB soft cap, soonest-expiring files (2h/24h/2d) are evicted first, then barely-opened (0–2 views) 7-day files, before uploads are rejected with 503
 - Security hardening: per-user daily limit of 30 links/day (by userhash), per-browser daily limit of 30 links/day (browser fingerprint: canvas/WebGL/screen signals, stored locally), Cloudflare Turnstile verification on anonymous uploads, and IP-fallback daily limit for unattributed uploads
+- Turnstile reliability: fresh challenge is fetched when the upload popup opens and at upload time; expired/reused tokens automatically retry once with a new challenge instead of failing; JS asset cache reduced to 5 minutes
 
 ## [1.0.0] - 2026-10-30
 
