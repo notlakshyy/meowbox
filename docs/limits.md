@@ -31,6 +31,9 @@ doc, docm, docx, dot, dotx, htaccess, php, phtml
 |--------|-------|--------|-----|----------|
 | **Upload** (`fileupload`/`urlupload`) | 30 req | 1 hour | Client IP | `429` |
 | **Upload data** | 300 MB | 24 hours | Client IP | `429` |
+| **Links per user/day** | 30 links | 24 hours (UTC) | userhash (account or browser) | `429` |
+| **Links per browser/day** | 30 links | 24 hours (UTC) | Browser fingerprint | `429` |
+| **Anonymous verification** | Turnstile challenge on uploads | — | No valid login session | `403` |
 | **Signup** | 5 req | 1 hour | Client IP | `429` |
 | **Login (per IP)** | 20 req | 15 min | Client IP | `429` |
 | **Login (per username)** | 8 req | 15 min | IP + username | `429` |
@@ -150,6 +153,8 @@ All errors: `text/plain; charset=utf-8`, no JSON.
 | Executable magic bytes | `403` "executable files not allowed" |
 | Upload rate > 30/hr | `429` "slow down" |
 | Upload data > 300 MB/day | `429` daily limit message |
+| 30 links/day reached (user or browser) | `429` "daily link limit reached (30 links/day...)" |
+| Anonymous upload without verification | `403` verification failed |
 | View rate > 25/min | Soft throttle, then `429` after 5,000/hr |
 | Signup > 5/hr/IP | `429` "too many signups from this IP" |
 | Login > 20/15min/IP | `429` "too many login attempts, try again in 15 min" |

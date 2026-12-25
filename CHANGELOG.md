@@ -14,6 +14,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 - API writings removed from website and docs (API guide page, API mentions and reference docs deleted); the endpoint itself is unchanged and remains the website's own upload/dashboard system
 - Storage is now KV-only with transparent gzip compression: new uploads are compressed before KV storage when smaller and decompressed on download (original bytes served); Telegram is no longer used for new file storage (legacy files serve until expiry)
 - KV near-capacity eviction: when KV approaches its 950 MB soft cap, soonest-expiring files (2h/24h/2d) are evicted first, then barely-opened (0–2 views) 7-day files, before uploads are rejected with 503
+- Security hardening: per-user daily limit of 30 links/day (by userhash), per-browser daily limit of 30 links/day (browser fingerprint: canvas/WebGL/screen signals, stored locally), Cloudflare Turnstile verification on anonymous uploads, and IP-fallback daily limit for unattributed uploads
 
 ## [1.0.0] - 2026-10-30
 
